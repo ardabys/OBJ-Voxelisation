@@ -1,0 +1,38 @@
+# Build outputs
+/build/
+/cmake-build-*/
+/out/
+
+# Generated voxelizer outputs
+/output/
+*.ply
+*.mlp
+snapshot*.png
+
+# Local IDE/editor metadata
+/.idea/
+.vscode/
+*.user
+*.suo
+*.VC.db
+*.VC.VC.opendb
+
+# Large input model/data files are intentionally excluded from the repo.
+# Put small demo/test assets in sample_data/ when you are ready to track them.
+*.obj
+*.mtl
+*.city.json
+*.ifc
+*.ifczip
+
+!sample_data/
+!sample_data/README.md
+!sample_data/.gitkeep
+!sample_data/*.obj
+!sample_data/*.mtl
+!sample_data/*.city.json
+
+# OS files
+.DS_Store
+Thumbs.db
+
