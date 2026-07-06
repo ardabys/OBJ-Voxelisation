@@ -8,6 +8,7 @@
 *.ply
 *.mlp
 snapshot*.png
+/example*.png
 
 # Local IDE/editor metadata
 /.idea/
@@ -35,4 +36,3 @@ snapshot*.png
 # OS files
 .DS_Store
 Thumbs.db
-

@@ -1,8 +1,20 @@
 # CGAL OBJ Voxelizer
 
+![Voxelized city model cover render](docs/images/example2.png)
+
 Small C++/CGAL project for turning a building `.obj` mesh into a voxelized cube mesh, useful for rendering a computational-geometry/BIM cover image.
 
 The executable reads an OBJ surface mesh, builds a voxel grid over its bounding box, and writes occupied voxels as cubes in a new OBJ file.
+
+## Features
+
+- OBJ voxelisation with CGAL
+- Surface and solid voxelisation modes
+- Half-model comparison: original mesh on one side, voxels on the other
+- Gradual transition band between original and voxelized geometry
+- MeshLab-ready colored PLY output
+- Separate OBJ layers for original and voxelized halves
+- Selectable height-based color palettes
 
 ## Dependencies
 
@@ -27,6 +39,13 @@ cmake --build build -j
 ```
 
 ## Usage
+
+The repository includes two sample OBJ files:
+
+```text
+sample_data/arc_de_triomphe.obj
+sample_data/vienna.obj
+```
 
 Your current project contains `Wellness_center_sama.obj`, so after building you can run the ready-made CMake target:
 
@@ -75,6 +94,32 @@ Solid voxelization, only reliable for closed/watertight meshes:
 
 ```bash
 ./cmake-build-debug/voxelize_obj --input MyBuilding.obj --output output/my_building_solid_voxels.obj --voxel-size 2.0 --mode solid
+```
+
+## Sample Commands
+
+Arc de Triomphe, gradual voxelisation with a warm palette:
+
+```bash
+./cmake-build-debug/voxelize_obj --input sample_data/arc_de_triomphe.obj --output output/arc_de_triomphe_cover.obj --voxel-size 4.0 --mode surface --half x-max --cover-mode --transition-width 50.0 --palette sunset
+```
+
+Arc de Triomphe, dramatic dark-to-hot palette:
+
+```bash
+./cmake-build-debug/voxelize_obj --input sample_data/arc_de_triomphe.obj --output output/arc_de_triomphe_inferno.obj --voxel-size 4.0 --mode surface --half x-max --cover-mode --transition-width 50.0 --palette inferno
+```
+
+Vienna city model, coarser voxels with a data-visualization palette:
+
+```bash
+./cmake-build-debug/voxelize_obj --input sample_data/vienna.obj --output output/vienna_cover.obj --voxel-size 80.0 --mode surface --half x-max --cover-mode --transition-width 400.0 --palette viridis --max-cells 50000000
+```
+
+Vienna city model, clean technical blue-white palette:
+
+```bash
+./cmake-build-debug/voxelize_obj --input sample_data/vienna.obj --output output/vienna_ice.obj --voxel-size 100.0 --mode surface --half y-max --cover-mode --transition-width 600.0 --palette ice --max-cells 50000000
 ```
 
 Optional flags:
@@ -164,4 +209,4 @@ original_other_half_x-min
 voxelized_half_x-max
 ```
 
-Import `voxels.obj` into Blender, Rhino, or another renderer. For a cover image, try a slightly larger voxel size, orthographic camera, ambient occlusion, and a transparent/emissive material gradient by height.
+For a cover image, try a slightly larger voxel size, orthographic camera, ambient occlusion, a dark background, and the original half displayed as a light wireframe.
